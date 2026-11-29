@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hallucinated-pkg-typosquat-check"
+version = "0.1.0"
+description = "Checks Python/JS import lists in AI-generated code against Python stdlib (sys.stdlib_module_names) + allowlisted packages and flags Levenshtein-1/2 typosquatting and unverified (slopsquatted) package risks"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+hallucinated-pkg-typosquat-check = "hallucinated_pkg_typosquat_check.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hallucinated_pkg_typosquat_check*"]
